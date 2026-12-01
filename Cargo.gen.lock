@@ -1,33 +1,28 @@
 {
   "schema_version": 2,
-  "cargo_lock_sha256": "9c8e370900f369a5c27ab0301bc7a2c5fc35514babe547b821d54b607f7a87b8",
+  "cargo_lock_sha256": "e24bf670caff979bbb2caa22374827c4491aaeb3f8c5fadedb49ef926417f7bf",
   "manifest_sha256": {
-    "Cargo.toml": "730c1b413115484e5c71b58983421ea61488fdff81b98079d41c00b73ced41c1"
+    "Cargo.toml": "d5943a2e3b80b80385bef41953c723648ba1ed2b39e283e53276f86da1b9f900"
   },
   "target_resolves": {
     "base": {
-      "arrayref-0.3.9": {
+      "arrayvec-0.7.9": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
       },
-      "arrayvec-0.7.8": {
-        "runtime_dependencies": [],
-        "build_dependencies": [],
-        "features": []
-      },
-      "bitflags-2.13.1": {
+      "bitflags-2.13.2": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
           "std"
         ]
       },
-      "cc-1.4.0": {
+      "cc-1.12.0": {
         "runtime_dependencies": [
           {
             "name": "find_msvc_tools",
-            "package_key": "find-msvc-tools-0.1.9",
+            "package_key": "find-msvc-tools-0.1.16",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -49,28 +44,39 @@
         "build_dependencies": [],
         "features": []
       },
-      "cfg-if-1.0.4": {
+      "cfg-if-1.0.5": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
       },
-      "constant_time_eq-0.4.2": {
+      "constant_time_eq-0.6.2": {
         "runtime_dependencies": [],
-        "build_dependencies": [],
+        "build_dependencies": [
+          {
+            "name": "rustversion",
+            "package_key": "rustversion-1.0.23",
+            "kind": "build",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          }
+        ],
         "features": [
           "std"
         ]
       },
-      "equivalent-1.0.2": {
+      "equivalent-1.0.3": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
       },
-      "errno-0.3.14": {
+      "errno-0.3.15": {
         "runtime_dependencies": [
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -80,7 +86,7 @@
           },
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -90,7 +96,7 @@
           },
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -113,7 +119,7 @@
           "std"
         ]
       },
-      "find-msvc-tools-0.1.9": {
+      "find-msvc-tools-0.1.16": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -122,7 +128,7 @@
         "runtime_dependencies": [
           {
             "name": "cfg_if",
-            "package_key": "cfg-if-1.0.4",
+            "package_key": "cfg-if-1.0.5",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -132,7 +138,7 @@
           },
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -142,7 +148,7 @@
           },
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -152,7 +158,7 @@
           },
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -162,7 +168,7 @@
           },
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -172,7 +178,7 @@
           },
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -182,7 +188,7 @@
           },
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -192,7 +198,7 @@
           },
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -202,7 +208,7 @@
           },
           {
             "name": "libc",
-            "package_key": "libc-0.2.189",
+            "package_key": "libc-0.2.191",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -230,7 +236,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "hashbrown-0.17.1": {
+      "hashbrown-0.17.2": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -239,7 +245,7 @@
         "runtime_dependencies": [
           {
             "name": "blake3",
-            "package_key": "blake3-1.8.6",
+            "package_key": "blake3-1.8.9",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -291,7 +297,7 @@
           },
           {
             "name": "serde_json",
-            "package_key": "serde_json-1.0.151",
+            "package_key": "serde_json-1.0.154",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -301,7 +307,7 @@
           },
           {
             "name": "thiserror",
-            "package_key": "thiserror-2.0.19",
+            "package_key": "thiserror-2.0.21",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -325,11 +331,11 @@
           "default"
         ]
       },
-      "indexmap-2.14.0": {
+      "indexmap-2.14.2": {
         "runtime_dependencies": [
           {
             "name": "equivalent",
-            "package_key": "equivalent-1.0.2",
+            "package_key": "equivalent-1.0.3",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -339,7 +345,7 @@
           },
           {
             "name": "hashbrown",
-            "package_key": "hashbrown-0.17.1",
+            "package_key": "hashbrown-0.17.2",
             "kind": "normal",
             "features": [],
             "uses_default_features": false,
@@ -365,12 +371,12 @@
           "std"
         ]
       },
-      "itoa-1.0.18": {
+      "itoa-1.0.19": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
       },
-      "libc-0.2.189": {
+      "libc-0.2.191": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
@@ -403,7 +409,7 @@
         "runtime_dependencies": [
           {
             "name": "indexmap",
-            "package_key": "indexmap-2.14.0",
+            "package_key": "indexmap-2.14.2",
             "kind": "normal",
             "features": [
               "serde"
@@ -447,7 +453,7 @@
           },
           {
             "name": "serde_json",
-            "package_key": "serde_json-1.0.151",
+            "package_key": "serde_json-1.0.154",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -467,7 +473,7 @@
           },
           {
             "name": "thiserror",
-            "package_key": "thiserror-2.0.19",
+            "package_key": "thiserror-2.0.21",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -483,7 +489,7 @@
         "runtime_dependencies": [
           {
             "name": "indexmap",
-            "package_key": "indexmap-2.14.0",
+            "package_key": "indexmap-2.14.2",
             "kind": "normal",
             "features": [
               "serde"
@@ -517,7 +523,7 @@
           },
           {
             "name": "serde_json",
-            "package_key": "serde_json-1.0.151",
+            "package_key": "serde_json-1.0.154",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -533,7 +539,7 @@
         "runtime_dependencies": [
           {
             "name": "unicode_ident",
-            "package_key": "unicode-ident-1.0.24",
+            "package_key": "unicode-ident-1.0.27",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -567,6 +573,11 @@
           "proc-macro"
         ]
       },
+      "rustversion-1.0.23": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
+      },
       "ryu-1.0.23": {
         "runtime_dependencies": [],
         "build_dependencies": [],
@@ -588,7 +599,7 @@
           },
           {
             "name": "serde_json",
-            "package_key": "serde_json-1.0.151",
+            "package_key": "serde_json-1.0.154",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -608,7 +619,7 @@
           },
           {
             "name": "thiserror",
-            "package_key": "thiserror-2.0.19",
+            "package_key": "thiserror-2.0.21",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -690,7 +701,7 @@
           },
           {
             "name": "syn",
-            "package_key": "syn-3.0.3",
+            "package_key": "syn-3.0.10",
             "kind": "normal",
             "features": [
               "clone-impls",
@@ -710,11 +721,11 @@
           "default"
         ]
       },
-      "serde_json-1.0.151": {
+      "serde_json-1.0.154": {
         "runtime_dependencies": [
           {
             "name": "itoa",
-            "package_key": "itoa-1.0.18",
+            "package_key": "itoa-1.0.19",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -763,7 +774,7 @@
         "runtime_dependencies": [
           {
             "name": "indexmap",
-            "package_key": "indexmap-2.14.0",
+            "package_key": "indexmap-2.14.2",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -773,7 +784,7 @@
           },
           {
             "name": "itoa",
-            "package_key": "itoa-1.0.18",
+            "package_key": "itoa-1.0.19",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -843,7 +854,7 @@
           "std"
         ]
       },
-      "syn-3.0.3": {
+      "syn-3.0.10": {
         "runtime_dependencies": [
           {
             "name": "proc_macro2",
@@ -867,7 +878,7 @@
           },
           {
             "name": "unicode_ident",
-            "package_key": "unicode-ident-1.0.24",
+            "package_key": "unicode-ident-1.0.27",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -927,7 +938,7 @@
           },
           {
             "name": "rustix",
-            "package_key": "rustix-1.1.4",
+            "package_key": "rustix-1.1.6",
             "kind": "normal",
             "features": [
               "fs"
@@ -944,7 +955,7 @@
           "getrandom"
         ]
       },
-      "terraform-forge-0.1.6": {
+      "terraform-forge-0.1.7": {
         "runtime_dependencies": [
           {
             "name": "go_synthesizer",
@@ -968,7 +979,7 @@
           },
           {
             "name": "indexmap",
-            "package_key": "indexmap-2.14.0",
+            "package_key": "indexmap-2.14.2",
             "kind": "normal",
             "features": [
               "serde"
@@ -1012,7 +1023,7 @@
           },
           {
             "name": "serde_json",
-            "package_key": "serde_json-1.0.151",
+            "package_key": "serde_json-1.0.154",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1022,7 +1033,7 @@
           },
           {
             "name": "thiserror",
-            "package_key": "thiserror-2.0.19",
+            "package_key": "thiserror-2.0.21",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1044,11 +1055,11 @@
         "build_dependencies": [],
         "features": []
       },
-      "thiserror-2.0.19": {
+      "thiserror-2.0.21": {
         "runtime_dependencies": [
           {
             "name": "thiserror_impl",
-            "package_key": "thiserror-impl-2.0.19",
+            "package_key": "thiserror-impl-2.0.21",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1063,7 +1074,7 @@
           "std"
         ]
       },
-      "thiserror-impl-2.0.19": {
+      "thiserror-impl-2.0.21": {
         "runtime_dependencies": [
           {
             "name": "proc_macro2",
@@ -1087,7 +1098,7 @@
           },
           {
             "name": "syn",
-            "package_key": "syn-3.0.3",
+            "package_key": "syn-3.0.10",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1228,7 +1239,7 @@
           "std"
         ]
       },
-      "unicode-ident-1.0.24": {
+      "unicode-ident-1.0.27": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -1252,21 +1263,11 @@
     "targets": {
       "aarch64-apple-darwin": {
         "overrides": {
-          "blake3-1.8.6": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
-                "name": "arrayref",
-                "package_key": "arrayref-0.3.9",
-                "kind": "normal",
-                "features": [],
-                "uses_default_features": true,
-                "optional": false,
-                "target": null,
-                "tree": "target"
-              },
-              {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1276,7 +1277,7 @@
               },
               {
                 "name": "cfg_if",
-                "package_key": "cfg-if-1.0.4",
+                "package_key": "cfg-if-1.0.5",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -1286,7 +1287,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1298,7 +1299,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.4.0",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -1312,11 +1313,11 @@
               "std"
             ]
           },
-          "rustix-1.1.4": {
+          "rustix-1.1.6": {
             "runtime_dependencies": [
               {
                 "name": "bitflags",
-                "package_key": "bitflags-2.13.1",
+                "package_key": "bitflags-2.13.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1326,7 +1327,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1336,7 +1337,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1346,7 +1347,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1356,7 +1357,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1366,7 +1367,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1387,21 +1388,11 @@
       },
       "aarch64-unknown-linux-gnu": {
         "overrides": {
-          "blake3-1.8.6": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
-                "name": "arrayref",
-                "package_key": "arrayref-0.3.9",
-                "kind": "normal",
-                "features": [],
-                "uses_default_features": true,
-                "optional": false,
-                "target": null,
-                "tree": "target"
-              },
-              {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1411,7 +1402,7 @@
               },
               {
                 "name": "cfg_if",
-                "package_key": "cfg-if-1.0.4",
+                "package_key": "cfg-if-1.0.5",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -1421,7 +1412,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1433,7 +1424,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.4.0",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -1459,11 +1450,11 @@
               "no_std"
             ]
           },
-          "rustix-1.1.4": {
+          "rustix-1.1.6": {
             "runtime_dependencies": [
               {
                 "name": "bitflags",
-                "package_key": "bitflags-2.13.1",
+                "package_key": "bitflags-2.13.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1473,7 +1464,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1483,7 +1474,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1493,7 +1484,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1503,7 +1494,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1513,7 +1504,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1565,21 +1556,11 @@
       },
       "aarch64-unknown-linux-musl": {
         "overrides": {
-          "blake3-1.8.6": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
-                "name": "arrayref",
-                "package_key": "arrayref-0.3.9",
-                "kind": "normal",
-                "features": [],
-                "uses_default_features": true,
-                "optional": false,
-                "target": null,
-                "tree": "target"
-              },
-              {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1589,7 +1570,7 @@
               },
               {
                 "name": "cfg_if",
-                "package_key": "cfg-if-1.0.4",
+                "package_key": "cfg-if-1.0.5",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -1599,7 +1580,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1611,7 +1592,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.4.0",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -1637,11 +1618,11 @@
               "no_std"
             ]
           },
-          "rustix-1.1.4": {
+          "rustix-1.1.6": {
             "runtime_dependencies": [
               {
                 "name": "bitflags",
-                "package_key": "bitflags-2.13.1",
+                "package_key": "bitflags-2.13.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1651,7 +1632,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1661,7 +1642,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1671,7 +1652,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1681,7 +1662,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1691,7 +1672,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1743,21 +1724,11 @@
       },
       "x86_64-apple-darwin": {
         "overrides": {
-          "blake3-1.8.6": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
-                "name": "arrayref",
-                "package_key": "arrayref-0.3.9",
-                "kind": "normal",
-                "features": [],
-                "uses_default_features": true,
-                "optional": false,
-                "target": null,
-                "tree": "target"
-              },
-              {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1767,7 +1738,7 @@
               },
               {
                 "name": "cfg_if",
-                "package_key": "cfg-if-1.0.4",
+                "package_key": "cfg-if-1.0.5",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -1777,7 +1748,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1787,7 +1758,7 @@
               },
               {
                 "name": "cpufeatures",
-                "package_key": "cpufeatures-0.3.0",
+                "package_key": "cpufeatures-0.3.1",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -1799,7 +1770,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.4.0",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -1813,16 +1784,16 @@
               "std"
             ]
           },
-          "cpufeatures-0.3.0": {
+          "cpufeatures-0.3.1": {
             "runtime_dependencies": [],
             "build_dependencies": [],
             "features": []
           },
-          "rustix-1.1.4": {
+          "rustix-1.1.6": {
             "runtime_dependencies": [
               {
                 "name": "bitflags",
-                "package_key": "bitflags-2.13.1",
+                "package_key": "bitflags-2.13.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1832,7 +1803,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1842,7 +1813,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1852,7 +1823,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1862,7 +1833,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1872,7 +1843,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1893,21 +1864,11 @@
       },
       "x86_64-unknown-linux-gnu": {
         "overrides": {
-          "blake3-1.8.6": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
-                "name": "arrayref",
-                "package_key": "arrayref-0.3.9",
-                "kind": "normal",
-                "features": [],
-                "uses_default_features": true,
-                "optional": false,
-                "target": null,
-                "tree": "target"
-              },
-              {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1917,7 +1878,7 @@
               },
               {
                 "name": "cfg_if",
-                "package_key": "cfg-if-1.0.4",
+                "package_key": "cfg-if-1.0.5",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -1927,7 +1888,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1937,7 +1898,7 @@
               },
               {
                 "name": "cpufeatures",
-                "package_key": "cpufeatures-0.3.0",
+                "package_key": "cpufeatures-0.3.1",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -1949,7 +1910,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.4.0",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -1963,7 +1924,7 @@
               "std"
             ]
           },
-          "cpufeatures-0.3.0": {
+          "cpufeatures-0.3.1": {
             "runtime_dependencies": [],
             "build_dependencies": [],
             "features": []
@@ -1980,11 +1941,11 @@
               "no_std"
             ]
           },
-          "rustix-1.1.4": {
+          "rustix-1.1.6": {
             "runtime_dependencies": [
               {
                 "name": "bitflags",
-                "package_key": "bitflags-2.13.1",
+                "package_key": "bitflags-2.13.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -1994,7 +1955,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2004,7 +1965,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2014,7 +1975,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2024,7 +1985,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2034,7 +1995,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2086,21 +2047,11 @@
       },
       "x86_64-unknown-linux-musl": {
         "overrides": {
-          "blake3-1.8.6": {
+          "blake3-1.8.9": {
             "runtime_dependencies": [
               {
-                "name": "arrayref",
-                "package_key": "arrayref-0.3.9",
-                "kind": "normal",
-                "features": [],
-                "uses_default_features": true,
-                "optional": false,
-                "target": null,
-                "tree": "target"
-              },
-              {
                 "name": "arrayvec",
-                "package_key": "arrayvec-0.7.8",
+                "package_key": "arrayvec-0.7.9",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2110,7 +2061,7 @@
               },
               {
                 "name": "cfg_if",
-                "package_key": "cfg-if-1.0.4",
+                "package_key": "cfg-if-1.0.5",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -2120,7 +2071,7 @@
               },
               {
                 "name": "constant_time_eq",
-                "package_key": "constant_time_eq-0.4.2",
+                "package_key": "constant_time_eq-0.6.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2130,7 +2081,7 @@
               },
               {
                 "name": "cpufeatures",
-                "package_key": "cpufeatures-0.3.0",
+                "package_key": "cpufeatures-0.3.1",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": true,
@@ -2142,7 +2093,7 @@
             "build_dependencies": [
               {
                 "name": "cc",
-                "package_key": "cc-1.4.0",
+                "package_key": "cc-1.12.0",
                 "kind": "build",
                 "features": [],
                 "uses_default_features": true,
@@ -2156,7 +2107,7 @@
               "std"
             ]
           },
-          "cpufeatures-0.3.0": {
+          "cpufeatures-0.3.1": {
             "runtime_dependencies": [],
             "build_dependencies": [],
             "features": []
@@ -2173,11 +2124,11 @@
               "no_std"
             ]
           },
-          "rustix-1.1.4": {
+          "rustix-1.1.6": {
             "runtime_dependencies": [
               {
                 "name": "bitflags",
-                "package_key": "bitflags-2.13.1",
+                "package_key": "bitflags-2.13.2",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2187,7 +2138,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2197,7 +2148,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2207,7 +2158,7 @@
               },
               {
                 "name": "libc_errno",
-                "package_key": "errno-0.3.14",
+                "package_key": "errno-0.3.15",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2217,7 +2168,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2227,7 +2178,7 @@
               },
               {
                 "name": "libc",
-                "package_key": "libc-0.2.189",
+                "package_key": "libc-0.2.191",
                 "kind": "normal",
                 "features": [],
                 "uses_default_features": false,
@@ -2280,42 +2231,40 @@
     }
   },
   "per_crate": {
-    "arrayref-0.3.9": {
-      "edition": "2015"
-    },
-    "arrayvec-0.7.8": {
+    "arrayvec-0.7.9": {
       "edition": "2018"
     },
-    "bitflags-2.13.1": {
+    "bitflags-2.13.2": {
       "edition": "2021"
     },
-    "blake3-1.8.6": {
+    "blake3-1.8.9": {
       "edition": "2024",
       "build_script": "build.rs"
     },
-    "cc-1.4.0": {
+    "cc-1.12.0": {
+      "edition": "2021"
+    },
+    "cfg-if-1.0.5": {
       "edition": "2018"
     },
-    "cfg-if-1.0.4": {
-      "edition": "2018"
+    "constant_time_eq-0.6.2": {
+      "edition": "2021",
+      "build_script": "build.rs"
     },
-    "constant_time_eq-0.4.2": {
+    "cpufeatures-0.3.1": {
       "edition": "2024"
     },
-    "cpufeatures-0.3.0": {
-      "edition": "2024"
-    },
-    "equivalent-1.0.2": {
+    "equivalent-1.0.3": {
       "edition": "2015"
     },
-    "errno-0.3.14": {
+    "errno-0.3.15": {
       "edition": "2018"
     },
     "fastrand-2.5.0": {
       "edition": "2018"
     },
-    "find-msvc-tools-0.1.9": {
-      "edition": "2018"
+    "find-msvc-tools-0.1.16": {
+      "edition": "2021"
     },
     "getrandom-0.4.3": {
       "edition": "2024",
@@ -2324,19 +2273,19 @@
     "go-synthesizer-0.1.2": {
       "edition": "2024"
     },
-    "hashbrown-0.17.1": {
+    "hashbrown-0.17.2": {
       "edition": "2024"
     },
     "iac-forge-0.2.1": {
       "edition": "2024"
     },
-    "indexmap-2.14.0": {
+    "indexmap-2.14.2": {
       "edition": "2024"
     },
-    "itoa-1.0.18": {
+    "itoa-1.0.19": {
       "edition": "2021"
     },
-    "libc-0.2.189": {
+    "libc-0.2.191": {
       "edition": "2021",
       "build_script": "build.rs"
     },
@@ -2366,9 +2315,14 @@
       "edition": "2021",
       "build_script": "build.rs"
     },
-    "rustix-1.1.4": {
+    "rustix-1.1.6": {
       "edition": "2021",
       "build_script": "build.rs"
+    },
+    "rustversion-1.0.23": {
+      "edition": "2018",
+      "proc_macro": true,
+      "build_script": "build/build.rs"
     },
     "ryu-1.0.23": {
       "edition": "2021"
@@ -2388,7 +2342,7 @@
       "edition": "2021",
       "proc_macro": true
     },
-    "serde_json-1.0.151": {
+    "serde_json-1.0.154": {
       "edition": "2021",
       "build_script": "build.rs"
     },
@@ -2401,7 +2355,7 @@
     "shlex-2.0.1": {
       "edition": "2018"
     },
-    "syn-3.0.3": {
+    "syn-3.0.10": {
       "edition": "2021"
     },
     "synthesizer-core-0.1.1": {
@@ -2410,18 +2364,18 @@
     "tempfile-3.27.0": {
       "edition": "2021"
     },
-    "terraform-forge-0.1.6": {
+    "terraform-forge-0.1.7": {
       "edition": "2024",
       "lib_target": {
         "name": "terraform_forge",
         "path": "src/lib.rs"
       }
     },
-    "thiserror-2.0.19": {
+    "thiserror-2.0.21": {
       "edition": "2021",
       "build_script": "build.rs"
     },
-    "thiserror-impl-2.0.19": {
+    "thiserror-impl-2.0.21": {
       "edition": "2021",
       "proc_macro": true
     },
@@ -2437,7 +2391,7 @@
     "toml_writer-1.2.0+spec-1.1.0": {
       "edition": "2024"
     },
-    "unicode-ident-1.0.24": {
+    "unicode-ident-1.0.27": {
       "edition": "2021"
     },
     "unsafe-libyaml-norway-0.2.15": {
