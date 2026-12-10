@@ -19,7 +19,9 @@ pub use datasource_gen::{
 };
 pub use error::ForgeError;
 pub use provider_gen::generate_provider;
-pub use resource_gen::{GeneratedResource, generate_resource, render_read_mapping_code};
+pub use resource_gen::{
+    GeneratedResource, generate_resource, generate_resource_from_ir, render_read_mapping_code,
+};
 pub use schema_gen::{
     TfAttribute, generate_schema_attributes, render_model_struct, render_schema_attributes,
 };

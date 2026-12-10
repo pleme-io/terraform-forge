@@ -16,7 +16,7 @@ keywords = ["terraform", "codegen", "openapi", "provider"]
 pedantic = "warn"
 
 [dependencies]
-iac-forge = "0.2.1"
+iac-forge = "0.2.3"
 openapi-forge = "0.1"
 meimei = "0.1"
 go-synthesizer = "0.1"
@@ -26,6 +26,8 @@ serde_json = "1"
 thiserror = "2"
 toml = "1"
 
+[patch.crates-io]
+iac-forge = { git = "https://github.com/pleme-io/iac-forge", rev = "63a442e5716a68816790651d4a5528503e0dc7ab" }
 
 [dev-dependencies]
 tempfile = "3"

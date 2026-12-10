@@ -4,6 +4,7 @@ use go_synthesizer::{
     GoBlock, GoDecl, GoExpr, GoField, GoFile, GoFuncDecl, GoParam, GoRecv, GoStmt, GoType,
     GoTypeBody, GoTypeDecl, print_file,
 };
+use iac_forge::ir::IacResource;
 use openapi_forge::Spec;
 
 use crate::error::ForgeError;
@@ -11,7 +12,7 @@ use crate::schema_gen::{
     TfAttribute, generate_schema_attributes, render_model_struct, render_schema_attributes,
 };
 use crate::spec::{ProviderDefaults, ResourceSpec};
-use crate::type_map::{to_go_public_name, to_tf_name, to_type_name};
+use crate::type_map::{iac_attr_to_tf, to_go_public_name, to_tf_name, to_type_name};
 
 // ── Typed-AST fragment rendering ────────────────────────────────────────────
 //
@@ -140,83 +141,107 @@ pub fn generate_resource(
     sdk_import: &str,
 ) -> Result<GeneratedResource, ForgeError> {
     let attrs = generate_schema_attributes(resource, api, defaults)?;
+    Ok(compose_resource(
+        &ResourceShape {
+            name: &resource.resource.name,
+            create_endpoint: &resource.crud.create_endpoint,
+            read_endpoint: &resource.crud.read_endpoint,
+            update_endpoint: resource.crud.update_endpoint.as_deref(),
+            delete_endpoint: &resource.crud.delete_endpoint,
+            id_field: &resource.identity.id_field,
+            import_field: resource
+                .identity
+                .import_field
+                .as_deref()
+                .unwrap_or(&resource.identity.id_field),
+            read_mapping: &resource.read_mapping,
+        },
+        &attrs,
+        sdk_import,
+    ))
+}
 
-    let type_name = to_type_name(&resource.resource.name);
+pub fn generate_resource_from_ir(resource: &IacResource, sdk_import: &str) -> GeneratedResource {
+    let attrs: Vec<TfAttribute> = resource.attributes.iter().map(iac_attr_to_tf).collect();
+    let read_mapping = ir_read_mapping(resource);
+    compose_resource(
+        &ResourceShape {
+            name: &resource.name,
+            create_endpoint: &resource.crud.create_endpoint,
+            read_endpoint: &resource.crud.read_endpoint,
+            update_endpoint: resource.crud.update_endpoint.as_deref(),
+            delete_endpoint: &resource.crud.delete_endpoint,
+            id_field: &resource.identity.id_field,
+            import_field: &resource.identity.import_field,
+            read_mapping: &read_mapping,
+        },
+        &attrs,
+        sdk_import,
+    )
+}
 
-    let file_name = format!("resource_{}.go", to_tf_name(&resource.resource.name));
+pub(crate) fn ir_read_mapping(resource: &IacResource) -> std::collections::BTreeMap<String, String> {
+    resource
+        .attributes
+        .iter()
+        .filter(|a| a.is_sent())
+        .filter_map(|a| {
+            a.read_path
+                .as_ref()
+                .map(|rp| (rp.clone(), a.canonical_name.clone()))
+        })
+        .collect()
+}
+
+struct ResourceShape<'a> {
+    name: &'a str,
+    create_endpoint: &'a str,
+    read_endpoint: &'a str,
+    update_endpoint: Option<&'a str>,
+    delete_endpoint: &'a str,
+    id_field: &'a str,
+    import_field: &'a str,
+    read_mapping: &'a std::collections::BTreeMap<String, String>,
+}
+
+fn compose_resource(shape: &ResourceShape<'_>, attrs: &[TfAttribute], sdk_import: &str) -> GeneratedResource {
+    let type_name = to_type_name(shape.name);
+    let file_name = format!("resource_{}.go", to_tf_name(shape.name));
 
     let mut code = String::new();
-
-    // Package and imports
-    code.push_str(&render_imports(&type_name, sdk_import, &attrs));
-
-    // Type definition
+    code.push_str(&render_imports(&type_name, sdk_import, attrs));
     code.push_str(&render_resource_type(&type_name));
-
-    // Model struct
-    code.push_str(&render_model_struct(&type_name, &attrs));
+    code.push_str(&render_model_struct(&type_name, attrs));
     code.push('\n');
-
-    // Metadata
-    code.push_str(&render_metadata(&resource.resource.name));
-
-    // Schema
-    code.push_str(&render_schema_attributes(&attrs));
+    code.push_str(&render_metadata(shape.name));
+    code.push_str(&render_schema_attributes(attrs));
     code.push('\n');
-
-    // Configure
     code.push_str(&render_configure(&type_name));
-
-    // Create
     code.push_str(&render_create(
         &type_name,
-        &resource.crud.create_endpoint,
-        &attrs,
-        &resource.identity.id_field,
+        shape.create_endpoint,
+        attrs,
+        shape.id_field,
     ));
-
-    // Read
     code.push_str(&render_read(
         &type_name,
-        &resource.crud.read_endpoint,
-        &attrs,
-        &resource.identity.id_field,
-        &resource.read_mapping,
+        shape.read_endpoint,
+        attrs,
+        shape.id_field,
+        shape.read_mapping,
     ));
-
-    // Update
-    if resource.crud.update_endpoint.is_some() {
-        code.push_str(&render_update(
-            &type_name,
-            resource.crud.update_endpoint.as_deref().unwrap_or(""),
-            &attrs,
-        ));
-    } else {
-        code.push_str(&render_no_update(&type_name));
+    match shape.update_endpoint {
+        Some(endpoint) => code.push_str(&render_update(&type_name, endpoint, attrs)),
+        None => code.push_str(&render_no_update(&type_name)),
     }
+    code.push_str(&render_delete(&type_name, shape.delete_endpoint, shape.id_field));
+    code.push_str(&render_import_state(&type_name, shape.import_field));
 
-    // Delete
-    code.push_str(&render_delete(
-        &type_name,
-        &resource.crud.delete_endpoint,
-        &resource.identity.id_field,
-    ));
-
-    // ImportState
-    code.push_str(&render_import_state(
-        &type_name,
-        resource
-            .identity
-            .import_field
-            .as_deref()
-            .unwrap_or(&resource.identity.id_field),
-    ));
-
-    Ok(GeneratedResource {
+    GeneratedResource {
         file_name,
         go_code: code,
         resource_type_name: type_name,
-    })
+    }
 }
 
 /// Render the file preamble: the `// Code generated …` header, the grouped
@@ -587,7 +612,7 @@ fn render_create(type_name: &str, endpoint: &str, attrs: &[TfAttribute], id_fiel
     });
 
     for attr in attrs {
-        if attr.computed && !attr.optional {
+        if (attr.computed && !attr.optional) || !attr.is_sent() {
             continue;
         }
         push_setter_block(&mut body, attr, true);
@@ -814,7 +839,7 @@ pub fn render_read_mapping_code(
 ) -> String {
     if read_mapping.is_empty() {
         let mut out = String::new();
-        for attr in attrs {
+        for attr in attrs.iter().filter(|a| a.is_sent()) {
             let _ = writeln!(
                 out,
                 "\t// TODO: state.{} = ... // no read_mapping defined",
@@ -831,7 +856,7 @@ pub fn render_read_mapping_code(
         .map(|(json_path, tf_name)| (tf_name.as_str(), json_path.as_str()))
         .collect();
 
-    for attr in attrs {
+    for attr in attrs.iter().filter(|a| a.is_sent()) {
         if let Some(json_path) = reverse.get(attr.tf_name.as_str()) {
             render_read_field(&mut out, &attr.go_name, &attr.tf_value_type, json_path);
         }
@@ -920,7 +945,7 @@ fn render_update(type_name: &str, endpoint: &str, attrs: &[TfAttribute]) -> Stri
 
     // Update setters carry no `// Set` comment / leading blank line.
     for attr in attrs {
-        if attr.computed && !attr.optional {
+        if (attr.computed && !attr.optional) || !attr.is_sent() {
             continue;
         }
         push_setter_block(&mut body, attr, false);
@@ -1385,6 +1410,7 @@ id_field = "name"
             tf_value_type: "types.String".to_string(),
             go_type: "string".to_string(),
             default_value: None,
+            deprecation_message: None,
         }];
         let mapping = std::collections::BTreeMap::new();
         let code = render_read_mapping_code(&attrs, &mapping);
@@ -1407,6 +1433,7 @@ id_field = "name"
             tf_value_type: "types.String".to_string(),
             go_type: "string".to_string(),
             default_value: None,
+            deprecation_message: None,
         }];
         let mut mapping = std::collections::BTreeMap::new();
         mapping.insert("item_name".to_string(), "name".to_string());
@@ -1430,6 +1457,7 @@ id_field = "name"
             tf_value_type: "types.Bool".to_string(),
             go_type: "bool".to_string(),
             default_value: None,
+            deprecation_message: None,
         }];
         let mut mapping = std::collections::BTreeMap::new();
         mapping.insert("is_enabled".to_string(), "enabled".to_string());
@@ -1453,6 +1481,7 @@ id_field = "name"
             tf_value_type: "types.Int64".to_string(),
             go_type: "int64".to_string(),
             default_value: None,
+            deprecation_message: None,
         }];
         let mut mapping = std::collections::BTreeMap::new();
         mapping.insert("item_count".to_string(), "count".to_string());
@@ -1476,6 +1505,7 @@ id_field = "name"
             tf_value_type: "types.Float64".to_string(),
             go_type: "float64".to_string(),
             default_value: None,
+            deprecation_message: None,
         }];
         let mut mapping = std::collections::BTreeMap::new();
         mapping.insert("rate_val".to_string(), "rate".to_string());
@@ -1499,6 +1529,7 @@ id_field = "name"
             tf_value_type: "types.Set".to_string(),
             go_type: "[]string".to_string(),
             default_value: None,
+            deprecation_message: None,
         }];
         let mut mapping = std::collections::BTreeMap::new();
         mapping.insert("item_tags".to_string(), "tags".to_string());
@@ -1523,6 +1554,7 @@ id_field = "name"
             tf_value_type: "types.List".to_string(),
             go_type: "[]int64".to_string(),
             default_value: None,
+            deprecation_message: None,
         }];
         let mut mapping = std::collections::BTreeMap::new();
         mapping.insert("raw_data".to_string(), "data".to_string());
@@ -1546,6 +1578,7 @@ id_field = "name"
                 tf_value_type: "types.String".to_string(),
                 go_type: "string".to_string(),
                 default_value: None,
+                deprecation_message: None,
             },
             TfAttribute {
                 tf_name: "unmapped".to_string(),
@@ -1560,6 +1593,7 @@ id_field = "name"
                 tf_value_type: "types.String".to_string(),
                 go_type: "string".to_string(),
                 default_value: None,
+                deprecation_message: None,
             },
         ];
         let mut mapping = std::collections::BTreeMap::new();

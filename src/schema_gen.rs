@@ -22,6 +22,7 @@ pub struct TfAttribute {
     pub tf_value_type: String,
     pub go_type: String,
     pub default_value: Option<String>,
+    pub deprecation_message: Option<String>,
 }
 
 impl TfAttribute {
@@ -45,7 +46,13 @@ impl TfAttribute {
             tf_value_type: crate::type_map::tf_value_type(go_type).to_string(),
             go_type: go_type.to_string(),
             default_value: None,
+            deprecation_message: None,
         }
+    }
+
+    #[must_use]
+    pub fn is_sent(&self) -> bool {
+        self.deprecation_message.is_none()
     }
 }
 
@@ -129,6 +136,7 @@ pub fn generate_schema_attributes(
             tf_value_type: tf_value_type(&go_type).to_string(),
             go_type: go_type.to_string(),
             default_value,
+            deprecation_message: None,
         });
     }
 
@@ -203,8 +211,17 @@ pub(crate) fn render_single_attribute(attr: &TfAttribute) -> String {
 
     let _ = writeln!(out, "{indent}\"{}\": {attr_kind}{{", attr.tf_name);
 
-    let desc = attr.description.replace('"', "\\\"");
+    let desc = match &attr.deprecation_message {
+        Some(msg) if attr.description.is_empty() => msg.clone(),
+        Some(msg) => format!("{} ({msg})", attr.description),
+        None => attr.description.clone(),
+    }
+    .replace('"', "\\\"");
     let _ = writeln!(out, "{indent}\tDescription: \"{desc}\",");
+    if let Some(msg) = &attr.deprecation_message {
+        let msg = msg.replace('"', "\\\"");
+        let _ = writeln!(out, "{indent}\tDeprecationMessage: \"{msg}\",");
+    }
 
     if attr.required {
         let _ = writeln!(out, "{indent}\tRequired: true,");
@@ -576,6 +593,7 @@ components:
             tf_value_type: "types.String".to_string(),
             go_type: "string".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("Sensitive: true"));
@@ -596,6 +614,7 @@ components:
             tf_value_type: "types.String".to_string(),
             go_type: "string".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("Computed: true"));
@@ -618,6 +637,7 @@ components:
             tf_value_type: "types.String".to_string(),
             go_type: "string".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("Optional: true"));
@@ -639,6 +659,7 @@ components:
             tf_value_type: "types.String".to_string(),
             go_type: "string".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("Optional: true"));
@@ -661,6 +682,7 @@ components:
             tf_value_type: "types.Set".to_string(),
             go_type: "[]string".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("schema.SetAttribute"));
@@ -682,6 +704,7 @@ components:
             tf_value_type: "types.List".to_string(),
             go_type: "[]int64".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("schema.ListAttribute"));
@@ -703,6 +726,7 @@ components:
             tf_value_type: "types.Map".to_string(),
             go_type: "map[string]string".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("schema.MapAttribute"));
@@ -724,6 +748,7 @@ components:
             tf_value_type: "types.Int64".to_string(),
             go_type: "int64".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("schema.Int64Attribute"));
@@ -744,6 +769,7 @@ components:
             tf_value_type: "types.Float64".to_string(),
             go_type: "float64".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("schema.Float64Attribute"));
@@ -764,6 +790,7 @@ components:
             tf_value_type: "types.Bool".to_string(),
             go_type: "bool".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("schema.BoolAttribute"));
@@ -786,6 +813,7 @@ components:
             tf_value_type: "types.String".to_string(),
             go_type: "string".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("PlanModifiers"));
@@ -808,6 +836,7 @@ components:
             tf_value_type: "types.Int64".to_string(),
             go_type: "int64".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("int64planmodifier.RequiresReplace()"));
@@ -829,6 +858,7 @@ components:
             tf_value_type: "types.Bool".to_string(),
             go_type: "bool".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("boolplanmodifier.RequiresReplace()"));
@@ -850,6 +880,7 @@ components:
             tf_value_type: "types.Float64".to_string(),
             go_type: "float64".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("float64planmodifier.RequiresReplace()"));
@@ -871,6 +902,7 @@ components:
             tf_value_type: "types.Set".to_string(),
             go_type: "[]string".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("setplanmodifier.RequiresReplace()"));
@@ -892,6 +924,7 @@ components:
             tf_value_type: "types.List".to_string(),
             go_type: "[]int64".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("listplanmodifier.RequiresReplace()"));
@@ -913,6 +946,7 @@ components:
             tf_value_type: "types.Map".to_string(),
             go_type: "map[string]string".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("mapplanmodifier.RequiresReplace()"));
@@ -936,6 +970,7 @@ components:
             tf_value_type: "types.List".to_string(),
             go_type: "[]int64".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("ElementType: types.Int64Type{}"));
@@ -956,6 +991,7 @@ components:
             tf_value_type: "types.List".to_string(),
             go_type: "[]float64".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("ElementType: types.Float64Type{}"));
@@ -976,6 +1012,7 @@ components:
             tf_value_type: "types.List".to_string(),
             go_type: "[]bool".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains("ElementType: types.BoolType{}"));
@@ -998,6 +1035,7 @@ components:
             tf_value_type: "types.String".to_string(),
             go_type: "string".to_string(),
             default_value: None,
+            deprecation_message: None,
         };
         let code = render_schema_attributes(&[attr]);
         assert!(code.contains(r#"A field with \"quotes\" inside"#));
@@ -1036,6 +1074,7 @@ components:
             tf_value_type: "types.Int64".to_string(),
             go_type: "int64".to_string(),
             default_value: None,
+            deprecation_message: None,
         }];
         let code = render_model_struct("Res", &attrs);
         assert!(code.contains("MyField types.Int64 `tfsdk:\"my_field\"`"));

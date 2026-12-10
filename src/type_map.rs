@@ -232,6 +232,7 @@ pub fn iac_attr_to_tf(attr: &iac_forge::IacAttribute) -> crate::schema_gen::TfAt
         tf_value_type: tf_value_type(&go_type).to_string(),
         go_type: go_type.to_string(),
         default_value: attr.default_value.as_ref().map(|v| format!("{v}")),
+        deprecation_message: attr.deprecation_message(),
     }
 }
 
@@ -678,6 +679,7 @@ mod tests {
             enum_values: None,
             read_path: None,
             update_only: false,
+            noop: None,
         };
         let tf = iac_attr_to_tf(&attr);
         assert_eq!(tf.tf_name, "my_field");
@@ -758,6 +760,7 @@ mod tests {
             enum_values: None,
             read_path: None,
             update_only: false,
+            noop: None,
         };
         let tf = iac_attr_to_tf(&attr);
         assert!(!tf.required);
@@ -786,6 +789,7 @@ mod tests {
             enum_values: None,
             read_path: None,
             update_only: false,
+            noop: None,
         };
         let tf = iac_attr_to_tf(&attr);
         assert_eq!(tf.go_type, "[]string");
@@ -826,6 +830,7 @@ mod tests {
             enum_values: None,
             read_path: None,
             update_only: false,
+            noop: None,
         };
         let tf = iac_attr_to_tf(&attr);
         assert!(!tf.required);
@@ -850,6 +855,7 @@ mod tests {
             enum_values: None,
             read_path: None,
             update_only: false,
+            noop: None,
         };
         let tf = iac_attr_to_tf(&attr);
         assert!(tf.required);

@@ -87,6 +87,7 @@ pub fn generate_datasource_attributes(
             tf_value_type: tf_value_type(&go_type).to_string(),
             go_type: go_type.to_string(),
             default_value,
+            deprecation_message: None,
         });
     }
 

@@ -5,7 +5,7 @@ use iac_forge::ir::{IacDataSource, IacProvider, IacResource};
 use iac_forge::naming::{strip_provider_prefix, to_pascal_case, to_snake_case};
 use iac_forge::IacForgeError;
 
-use crate::resource_gen::{render_imports, render_read_mapping_code};
+use crate::resource_gen::{ir_read_mapping, render_imports, render_read_mapping_code};
 use crate::schema_gen::{render_model_struct, render_schema_attributes};
 use crate::type_map::iac_attr_to_tf;
 
@@ -117,15 +117,7 @@ impl Backend for TerraformBackend {
         code.push('\n');
 
         // Read mapping for the readResource helper
-        let read_mapping: std::collections::BTreeMap<String, String> = resource
-            .attributes
-            .iter()
-            .filter_map(|a| {
-                a.read_path
-                    .as_ref()
-                    .map(|rp| (rp.clone(), a.canonical_name.clone()))
-            })
-            .collect();
+        let read_mapping = ir_read_mapping(resource);
         let mapping_code = render_read_mapping_code(&attrs, &read_mapping);
         // Include the read-mapping code as a comment block for reference
         // until full CRUD generation is implemented via the Backend trait.
@@ -257,15 +249,7 @@ fn ir_to_resource_spec(resource: &IacResource) -> crate::spec::ResourceSpec {
         })
         .collect();
 
-    let read_mapping = resource
-        .attributes
-        .iter()
-        .filter_map(|a| {
-            a.read_path
-                .as_ref()
-                .map(|rp| (rp.clone(), a.canonical_name.clone()))
-        })
-        .collect();
+    let read_mapping = ir_read_mapping(resource);
 
     crate::spec::ResourceSpec {
         resource: crate::spec::ResourceMeta {
@@ -348,6 +332,7 @@ mod tests {
                     enum_values: None,
                     read_path: Some("item_name".to_string()),
                     update_only: false,
+                    noop: None,
                 },
                 IacAttribute {
                     api_name: "value".to_string(),
@@ -364,6 +349,7 @@ mod tests {
                     enum_values: None,
                     read_path: None,
                     update_only: false,
+                    noop: None,
                 },
                 IacAttribute {
                     api_name: "tags".to_string(),
@@ -380,6 +366,7 @@ mod tests {
                     enum_values: None,
                     read_path: Some("item_tags".to_string()),
                     update_only: false,
+                    noop: None,
                 },
             ],
             identity: IdentityInfo {
@@ -487,6 +474,7 @@ mod tests {
                 enum_values: None,
                 read_path: None,
                 update_only: false,
+                noop: None,
             }],
             identity: IdentityInfo {
                 id_field: "max_ttl".to_string(),
@@ -547,6 +535,7 @@ mod tests {
                 enum_values: None,
                 read_path: None,
                 update_only: false,
+                noop: None,
             }],
             identity: IdentityInfo {
                 id_field: "is_admin".to_string(),
@@ -645,6 +634,7 @@ mod tests {
                 enum_values: None,
                 read_path: None, // No read mapping
                 update_only: false,
+                noop: None,
             }],
             identity: IdentityInfo {
                 id_field: "name".to_string(),
@@ -907,6 +897,7 @@ mod tests {
                 enum_values: None,
                 read_path: None,
                 update_only: false,
+                noop: None,
             }],
             identity: IdentityInfo {
                 id_field: "x".to_string(),
@@ -976,6 +967,7 @@ mod tests {
                 enum_values: None,
                 read_path: None,
                 update_only: false,
+                noop: None,
             }],
             identity: IdentityInfo {
                 id_field: "rate".to_string(),
@@ -1028,6 +1020,7 @@ mod tests {
                 enum_values: None,
                 read_path: None,
                 update_only: false,
+                noop: None,
             }],
             identity: IdentityInfo {
                 id_field: "regions".to_string(),
@@ -1179,6 +1172,7 @@ mod tests {
                     enum_values: None,
                     read_path: None,
                     update_only: false,
+                    noop: None,
                 },
                 IacAttribute {
                     api_name: "count".to_string(),
@@ -1195,6 +1189,7 @@ mod tests {
                     enum_values: None,
                     read_path: None,
                     update_only: false,
+                    noop: None,
                 },
                 IacAttribute {
                     api_name: "enabled".to_string(),
@@ -1211,6 +1206,7 @@ mod tests {
                     enum_values: None,
                     read_path: None,
                     update_only: false,
+                    noop: None,
                 },
             ],
             identity: IdentityInfo {
