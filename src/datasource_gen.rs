@@ -36,6 +36,7 @@ pub fn generate_datasource_attributes(
     let read_fields = api.fields(&ds.read.schema)?;
 
     let skip_fields: HashSet<&str> = defaults.skip_fields.iter().map(String::as_str).collect();
+    let noop = iac_forge::noop_markers(api, &ds.read.schema);
 
     let mut attributes = Vec::new();
 
@@ -74,20 +75,22 @@ pub fn generate_datasource_attributes(
             (false, true) // Optional input param
         };
 
+        let marker = noop.get(&field.name);
+
         attributes.push(TfAttribute {
             tf_name,
             go_name: to_go_public_name(&field.name),
             description,
             required,
-            optional,
-            computed: computed || !field.required,
+            optional: optional || marker.is_some(),
+            computed: computed || !field.required || marker.is_some(),
             sensitive,
             force_new: false,
             tf_type_expr: tf_type.to_string(),
             tf_value_type: tf_value_type(&go_type).to_string(),
+            default_value: default_value.filter(|_| marker.is_none()),
             go_type: go_type.to_string(),
-            default_value,
-            deprecation_message: None,
+            deprecation_message: marker.map(iac_forge::NoopMarker::message),
         });
     }
 
@@ -250,11 +253,16 @@ fn render_ds_read(
     let field_reads = render_read_mapping_code(attrs, read_mapping);
 
     // Find a suitable id field: prefer "name", otherwise first Optional string field
-    let id_field = attrs.iter().find(|a| a.tf_name == "name").or_else(|| {
-        attrs
-            .iter()
-            .find(|a| a.optional && a.tf_value_type == "types.String")
-    });
+    let id_field = attrs
+        .iter()
+        .filter(|a| a.is_sent())
+        .find(|a| a.tf_name == "name")
+        .or_else(|| {
+            attrs
+                .iter()
+                .filter(|a| a.is_sent())
+                .find(|a| a.optional && a.tf_value_type == "types.String")
+        });
 
     let id_setup = if let Some(id_attr) = id_field {
         let go_name = &id_attr.go_name;

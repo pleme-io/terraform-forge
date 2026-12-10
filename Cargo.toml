@@ -27,7 +27,7 @@ thiserror = "2"
 toml = "1"
 
 [patch.crates-io]
-iac-forge = { git = "https://github.com/pleme-io/iac-forge", rev = "63a442e5716a68816790651d4a5528503e0dc7ab" }
+iac-forge = { git = "https://github.com/pleme-io/iac-forge", rev = "956760af77c2959514b22e445fc41d8e535aad5d" }
 
 [dev-dependencies]
 tempfile = "3"

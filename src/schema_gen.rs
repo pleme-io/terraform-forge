@@ -82,6 +82,7 @@ pub fn generate_schema_attributes(
         .collect();
 
     let skip_fields: HashSet<&str> = defaults.skip_fields.iter().map(String::as_str).collect();
+    let noop = iac_forge::noop_markers(api, &resource.crud.create_schema);
 
     let mut attributes = Vec::new();
 
@@ -123,20 +124,22 @@ pub fn generate_schema_attributes(
 
         let default_value = field.default.as_ref().map(|v| format!("{v}"));
 
+        let marker = noop.get(&field.name);
+
         attributes.push(TfAttribute {
             tf_name,
             go_name: to_go_public_name(&field.name),
             description,
-            required,
-            optional,
+            required: required && marker.is_none(),
+            optional: optional || marker.is_some(),
             computed,
             sensitive,
-            force_new,
+            force_new: force_new && marker.is_none(),
             tf_type_expr: tf_type.to_string(),
             tf_value_type: tf_value_type(&go_type).to_string(),
             go_type: go_type.to_string(),
-            default_value,
-            deprecation_message: None,
+            default_value: default_value.filter(|_| marker.is_none()),
+            deprecation_message: marker.map(iac_forge::NoopMarker::message),
         });
     }
 
